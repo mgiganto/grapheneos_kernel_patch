@@ -7,6 +7,38 @@ index c2b0d2f26..b7418b6ea 100644
  /external/
  /prebuilts/
 +EXTRA/
+diff --git a//aosp_manifest.xml b//aosp_manifest.xml
+index 312d4f8ac..9556feacc 100644
+--- a//aosp_manifest.xml
++++ b///aosp_manifest.xml
+@@ -7,7 +7,7 @@
+   <project name="kernel_build" path="build/kernel" remote="grapheneos" revision="5720ea70c1823c44acb7703edc68be3946312880" upstream="refs/heads/17" dest-branch="refs/heads/17" groups="dependencies,ddk">
+     <linkfile dest="MODULE.bazel" src="kleaf/bzlmod/bazel.MODULE.bazel"/>
+   </project>
+-  <project name="kernel_common-6.18" path="common" remote="grapheneos" revision="58c6344cf6c2103321b60b3bc50c5e5a6db7e6e5" upstream="refs/heads/17-muzel" dest-branch="refs/heads/17-muzel" groups="dependencies">
++  <project name="kernel_common-6.18" path="common" remote="grapheneos" revision="d7daad139b8690670b0a71a30d5d0987ccc1bc5a" upstream="refs/heads/17-muzel" dest-branch="refs/heads/17-muzel" groups="dependencies">
+     <linkfile dest=".clang-format" src=".clang-format"/>
+     <linkfile dest="aosp" src="."/>
+   </project>
+diff --git a//private/google-modules/soc/rdo/pci/pcie-google.c b//private/google-modules/soc/rdo/pci/pcie-google.c
+index feffbc064..30c107b71 100644
+--- a//private/google-modules/soc/rdo/pci/pcie-google.c
++++ b///private/google-modules/soc/rdo/pci/pcie-google.c
+@@ -532,14 +532,6 @@ static int google_pcie_host_init(struct pcie_port *pp)
+ 	pp->bridge->ops = &google_pcie_ops;
+ 	pp->bridge->child_ops = &google_child_pcie_ops;
+ 
+-	/*
+-	 * The root port and the endpoint share one MSI bitmap, and the bit
+-	 * number is the message data. Keep the root port's MSI capability so
+-	 * that its vector still takes bit 0 at boot and the endpoint's first
+-	 * vector is not given message data 0.
+-	 */
+-	pp->keep_rp_msi_en = true;
+-
+ 	if (gpcie->link_timeout_ms) {
+ 		val = dw_pcie_read_dbi(pci, AMBA_LINK_TIMEOUT_OFF, 4);
+ 		val &= ~LINK_TIMEOUT_PERIOD;
 
 
 diff --git a/EXTRA/KernelSU/.gitignore b/EXTRA/KernelSU/.gitignore
